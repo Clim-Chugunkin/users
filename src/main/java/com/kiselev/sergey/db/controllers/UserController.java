@@ -4,12 +4,15 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+
 import com.kiselev.sergey.db.repositories.UserRepos;
 import com.kiselev.sergey.db.model.User;
 
 import java.util.List;
 
 import com.kiselev.sergey.db.service.UserService;
+import com.kiselev.sergey.db.exceptions.ConditionsNotMetExceptions;
 
 
 
@@ -26,12 +29,12 @@ public class UserController{
   }
 
   @GetMapping("/{id}")
-  public User getUserById(@PathVariable Long id){
-    return service.getUser(id).orElse(null);
+  public User getUserById (@PathVariable Long id) throws ConditionsNotMetExceptions{
+    return service.getUser(id);
   }
 
   @PostMapping
-  public User addUser(@RequestBody User user){
+  public User addUser(@Valid @RequestBody User user){
     return service.addUser(user);
   }
 }

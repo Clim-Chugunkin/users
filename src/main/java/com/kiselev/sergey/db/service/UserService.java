@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import com.kiselev.sergey.db.model.User;
 import com.kiselev.sergey.db.repositories.UserRepos;
 
+import com.kiselev.sergey.db.exceptions.ConditionsNotMetExceptions;
+
 
 @RequiredArgsConstructor
 @Slf4j
@@ -24,8 +26,8 @@ public class UserService{
     return repos.getUsers();
   }
 
-  public Optional<User> getUser(Long id){
-    return repos.getUser(id);
+  public User getUser(Long id) throws ConditionsNotMetExceptions{
+    return repos.getUser(id).orElseThrow(() -> new ConditionsNotMetExceptions("нет такого пользователя"));
   }
 
   public User addUser(User user){
